@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bjv60rapa0ygi"]
+
+[ext_resource type="Texture2D" uid="uid://dqtvn65fxo1d6" path="res://assets-do-curso-pong-na-godot-4/arquivos/assets/sprites/campo-roxo.png" id="1_iuonh"]
+[ext_resource type="Texture2D" uid="uid://c3py6s7l105c2" path="res://assets-do-curso-pong-na-godot-4/arquivos/assets/sprites/jogador.png" id="2_k2fmo"]
+[ext_resource type="PackedScene" uid="uid://bp1ldce2on2v1" path="res://scenes/jogador/jogador.tscn" id="3_k2fmo"]
+[ext_resource type="PackedScene" uid="uid://5aa40j50rgw7" path="res://scenes/bola/bola.tscn" id="4_l3cfh"]
+[ext_resource type="PackedScene" uid="uid://bhc60hoqwhwbh" path="res://scenes/gol/gol.tscn" id="5_6q06x"]
+[ext_resource type="PackedScene" uid="uid://cmoxavo868uhx" path="res://scenes/game-manager/game_manager.tscn" id="6_ow5a4"]
+[ext_resource type="FontFile" uid="uid://c6blqhqx8jo0f" path="res://assets-do-curso-pong-na-godot-4/arquivos/assets/fonte/PublicPixel-z84yD.ttf" id="7_hujxm"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_yyfjg"]
+font = ExtResource("7_hujxm")
+font_size = 50
+
+[node name="Main" type="Node2D" unique_id=583589475]
+
+[node name="Campo" type="Sprite2D" parent="." unique_id=1284277865]
+position = Vector2(640, 360)
+texture = ExtResource("1_iuonh")
+
+[node name="LinhaDoMeio" type="Sprite2D" parent="." unique_id=1358097514]
+position = Vector2(640, 360)
+scale = Vector2(0.5, 5.6)
+texture = ExtResource("2_k2fmo")
+
+[node name="Jogador" parent="." unique_id=285001466 instance=ExtResource("3_k2fmo")]
+position = Vector2(64, 360)
+jogador1 = true
+
+[node name="Jogador2" parent="." unique_id=627446018 instance=ExtResource("3_k2fmo")]
+position = Vector2(1216, 352)
+
+[node name="Bola" parent="." unique_id=401819041 instance=ExtResource("4_l3cfh")]
+position = Vector2(640, 360)
+
+[node name="Gol1" parent="." unique_id=1343556595 instance=ExtResource("5_6q06x")]
+
+[node name="Gol2" parent="." unique_id=765165978 instance=ExtResource("5_6q06x")]
+position = Vector2(1280, 0)
+
+[node name="GameManager" parent="." unique_id=2003949125 instance=ExtResource("6_ow5a4")]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1344871717]
+
+[node name="PainelDePontuacao" type="Control" parent="UI" unique_id=1614619761]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextoPontuacaoJogado1" type="Label" parent="UI/PainelDePontuacao" unique_id=1061949520]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -125.0
+offset_top = 15.0
+offset_right = -75.0
+offset_bottom = 65.0
+grow_horizontal = 2
+text = "0"
+label_settings = SubResource("LabelSettings_yyfjg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextoPontuacaoJogado2" type="Label" parent="UI/PainelDePontuacao" unique_id=541447454]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 75.185
+offset_top = 15.0
+offset_right = 125.185
+offset_bottom = 65.0
+grow_horizontal = 2
+text = "0"
+label_settings = SubResource("LabelSettings_yyfjg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="area_entered" from="Gol1" to="GameManager" method="_on_gol_1_area_entered"]
+[connection signal="area_entered" from="Gol2" to="GameManager" method="_on_gol_2_area_entered"]

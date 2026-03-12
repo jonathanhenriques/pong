@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bgxv0becd1vw5"]
+
+[ext_resource type="Script" uid="uid://ctgwarxd02j17" path="res://scenes/contador-de-pontos/contador_de_pontos.gd" id="1_ihue3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l5yra"]
+size = Vector2(26, 716)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78p0y"]
+size = Vector2(22, 716)
+
+[node name="ContadorDePontos" type="Area2D" unique_id=1241832762]
+position = Vector2(640, 360)
+script = ExtResource("1_ihue3")
+
+[node name="Direita" type="CollisionShape2D" parent="." unique_id=2092894290]
+position = Vector2(655, 0)
+shape = SubResource("RectangleShape2D_l5yra")
+
+[node name="Esquerda" type="CollisionShape2D" parent="." unique_id=1724443871]
+position = Vector2(-650, 0)
+shape = SubResource("RectangleShape2D_78p0y")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

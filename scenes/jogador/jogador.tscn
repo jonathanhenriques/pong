@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bp1ldce2on2v1"]
+
+[ext_resource type="Script" uid="uid://17kgec52qqjt" path="res://scenes/jogador/jogador.gd" id="1_ug4wg"]
+[ext_resource type="Texture2D" uid="uid://c3py6s7l105c2" path="res://assets-do-curso-pong-na-godot-4/arquivos/assets/sprites/jogador.png" id="2_tfr1a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oj632"]
+size = Vector2(20, 130)
+
+[node name="Jogador" type="StaticBody2D" unique_id=285001466 groups=["jogadores"]]
+script = ExtResource("1_ug4wg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1346135914]
+texture = ExtResource("2_tfr1a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2065015478]
+shape = SubResource("RectangleShape2D_oj632")

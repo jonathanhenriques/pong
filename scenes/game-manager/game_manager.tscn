@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cmoxavo868uhx"]
+
+[ext_resource type="Script" uid="uid://bvdt21vtoncol" path="res://scenes/game-manager/game_manager.gd" id="1_k6ks5"]
+[ext_resource type="AudioStream" uid="uid://5ipk0nyadc30" path="res://assets-do-curso-pong-na-godot-4/arquivos/assets/sons/impacto-gol.wav" id="2_fdx6o"]
+
+[node name="GameManager" type="Node2D" unique_id=2003949125]
+script = ExtResource("1_k6ks5")
+
+[node name="SomImpactoGol" type="AudioStreamPlayer" parent="." unique_id=355320503]
+stream = ExtResource("2_fdx6o")

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://5aa40j50rgw7"]
+
+[ext_resource type="Script" uid="uid://dg5e30x15pshg" path="res://scenes/bola/bola.gd" id="1_5fnu0"]
+[ext_resource type="Texture2D" uid="uid://b4g43xk8sqemt" path="res://assets-do-curso-pong-na-godot-4/arquivos/assets/sprites/bola.png" id="1_5lmq6"]
+[ext_resource type="AudioStream" uid="uid://b5wcxhitpjnfq" path="res://assets-do-curso-pong-na-godot-4/arquivos/assets/sons/impacto-barreira.wav" id="3_ry8m0"]
+[ext_resource type="AudioStream" uid="uid://b518flasql5il" path="res://assets-do-curso-pong-na-godot-4/arquivos/assets/sons/impacto-jogador.wav" id="4_1vsct"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5fnu0"]
+
+[node name="Bola" type="Area2D" unique_id=401819041]
+script = ExtResource("1_5fnu0")
+tempo_espera_bola = 0.75
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1877954010]
+texture = ExtResource("1_5lmq6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=611256578]
+shape = SubResource("RectangleShape2D_5fnu0")
+
+[node name="Timer" type="Timer" parent="." unique_id=818286014]
+wait_time = 1.5
+one_shot = true
+
+[node name="SomImpactoBarrinha" type="AudioStreamPlayer" parent="." unique_id=1134564520]
+stream = ExtResource("3_ry8m0")
+
+[node name="SomImpactoJogador" type="AudioStreamPlayer" parent="." unique_id=524772330]
+stream = ExtResource("4_1vsct")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
